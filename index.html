@@ -1,110 +1,415 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <title>Zay Shop eCommerce HTML CSS Template</title>
+    <title>Tiendita de Don Pepe | Vice City Luxury</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Favicons estilo neon -->
     <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
 
+    <!-- Bootstrap 5 CSS -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/templatemo.css">
     <link rel="stylesheet" href="assets/css/custom.css">
 
-    <!-- Load fonts style after rendering the layout styles -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
-    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
-<!--
+    <!-- Google Fonts - Estilo Vice City / Retro Futurista -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (versión actualizada) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
-TemplateMo 559 Zay Shop
+    <style>
+        /* ========== ESTILO VICE CITY - TIENDITA DON PEPE ========== */
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-purple: #bf00ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(10, 10, 20, 0.85);
+            --vice-gold: #ffd700;
+        }
 
-https://templatemo.com/tm-559-zay-shop
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a0033 50%, #0a0a2a 100%);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
 
--->
+        /* Efecto grid retro / scanlines */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.03) 0px, rgba(0, 255, 255, 0.03) 2px, transparent 2px, transparent 6px);
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Tipografía neon */
+        h1, h2, h3, h4, .logo, .navbar-brand {
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+
+        h2, .h2 {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* Navbar superior (top bar) estilo neon */
+        #templatemo_nav_top {
+            background: rgba(0, 0, 0, 0.85) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+        }
+
+        #templatemo_nav_top a, #templatemo_nav_top i {
+            color: var(--neon-cyan) !important;
+            transition: all 0.3s ease;
+        }
+
+        #templatemo_nav_top a:hover {
+            color: var(--neon-pink) !important;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        /* Navbar principal */
+        .navbar {
+            background: rgba(0, 0, 0, 0.75) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+        }
+
+        .navbar-brand {
+            font-size: 2rem !important;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+            transition: transform 0.3s;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-pink) !important;
+            text-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width 0.3s;
+            box-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Iconos nav */
+        .nav-icon i {
+            color: var(--neon-cyan) !important;
+            font-size: 1.3rem;
+            margin: 0 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-icon i:hover {
+            color: var(--neon-pink) !important;
+            text-shadow: 0 0 8px var(--neon-pink);
+            transform: scale(1.1);
+        }
+
+        .badge {
+            background: var(--neon-pink) !important;
+            color: #000 !important;
+            font-weight: bold;
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        /* Botones estilo vice */
+        .btn-success {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple)) !important;
+            border: none !important;
+            color: #fff !important;
+            font-weight: bold;
+            padding: 10px 28px;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px var(--neon-cyan);
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink)) !important;
+        }
+
+        /* Carrusel / Banner Hero */
+        .carousel {
+            margin-top: 20px;
+        }
+
+        .carousel-item {
+            background: radial-gradient(circle at 30% 10%, rgba(255, 0, 255, 0.15), rgba(0, 255, 255, 0.05));
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .carousel-item .container {
+            padding: 40px 20px;
+        }
+
+        .carousel-item h1, .carousel-item h3 {
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .carousel-control-prev i, .carousel-control-next i {
+            font-size: 2rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Categorías - círculos neon */
+        .rounded-circle {
+            border: 3px solid var(--neon-cyan) !important;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+            transition: all 0.4s;
+        }
+
+        .rounded-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px var(--neon-pink);
+            border-color: var(--neon-pink) !important;
+        }
+
+        /* Tarjetas de producto */
+        .card {
+            background: var(--card-bg) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            transition: all 0.4s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 35px rgba(255, 0, 255, 0.4);
+        }
+
+        .card-img-top {
+            border-bottom: 2px solid var(--neon-cyan);
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .card-body h2, .card-body h3, .card-body .h2 {
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', monospace;
+        }
+
+        .card-body .text-warning {
+            color: var(--neon-pink) !important;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        /* Footer estilo neon */
+        footer {
+            background: rgba(0, 0, 0, 0.9) !important;
+            border-top: 2px solid var(--neon-pink);
+            box-shadow: 0 -5px 30px rgba(255, 0, 255, 0.3);
+        }
+
+        footer .text-success {
+            color: var(--neon-cyan) !important;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        footer .footer-link-list a {
+            color: #ccc;
+            transition: all 0.3s;
+        }
+
+        footer .footer-link-list a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 5px var(--neon-pink);
+            padding-left: 5px;
+        }
+
+        .footer-icons .list-inline-item {
+            border-color: var(--neon-cyan) !important;
+            transition: all 0.3s;
+        }
+
+        .footer-icons .list-inline-item:hover {
+            border-color: var(--neon-pink) !important;
+            box-shadow: 0 0 10px var(--neon-pink);
+            transform: scale(1.1);
+        }
+
+        .footer-icons .list-inline-item a {
+            color: var(--neon-cyan) !important;
+        }
+
+        .footer-icons .list-inline-item:hover a {
+            color: var(--neon-pink) !important;
+        }
+
+        .input-group-text.btn-success {
+            background: var(--neon-pink) !important;
+            cursor: pointer;
+        }
+
+        /* Modal de búsqueda */
+        .modal-content {
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 40px var(--neon-cyan);
+        }
+
+        /* Efecto de brillo en secciones */
+        section {
+            position: relative;
+        }
+
+        /* Animación de parpadeo neon para elementos destacados */
+        @keyframes neonPulse {
+            0%, 100% { text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink); }
+            50% { text-shadow: 0 0 15px var(--neon-cyan), 0 0 25px var(--neon-cyan); }
+        }
+
+        .navbar-brand {
+            animation: neonPulse 2s infinite;
+        }
+
+        /* Ajustes responsivos */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .carousel-item .container { padding: 20px; }
+            .btn-success { padding: 6px 20px; }
+        }
+
+        /* Texto con estilo retro */
+        .text-vice {
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', monospace;
+        }
+
+        hr {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 5px var(--neon-pink);
+        }
+    </style>
 </head>
 
 <body>
-    <!-- Start Top Nav -->
+    <!-- Top Nav - Estilo Vice City -->
     <nav class="navbar navbar-expand-lg bg-dark navbar-light d-none d-lg-block" id="templatemo_nav_top">
         <div class="container text-light">
             <div class="w-100 d-flex justify-content-between">
                 <div>
-                    <i class="fa fa-envelope mx-2"></i>
-                    <a class="navbar-sm-brand text-light text-decoration-none" href="mailto:info@company.com">info@company.com</a>
-                    <i class="fa fa-phone mx-2"></i>
-                    <a class="navbar-sm-brand text-light text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
+                    <i class="fas fa-envelope mx-2"></i>
+                    <a class="navbar-sm-brand text-light text-decoration-none" href="mailto:donpepe@vicecity.com">donpepe@vicecity.com</a>
+                    <i class="fas fa-phone mx-2"></i>
+                    <a class="navbar-sm-brand text-light text-decoration-none" href="tel:+51-984-000-000">+51 984 000 000</a>
                 </div>
                 <div>
-                    <a class="text-light" href="https://fb.com/templatemo" target="_blank" rel="sponsored"><i class="fab fa-facebook-f fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="https://twitter.com/" target="_blank"><i class="fab fa-twitter fa-sm fa-fw me-2"></i></a>
-                    <a class="text-light" href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin fa-sm fa-fw"></i></a>
+                    <a class="text-light" href="#" target="_blank"><i class="fab fa-facebook-f fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="#" target="_blank"><i class="fab fa-instagram fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="#" target="_blank"><i class="fab fa-twitter fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="#" target="_blank"><i class="fab fa-tiktok fa-sm fa-fw"></i></a>
                 </div>
             </div>
         </div>
     </nav>
-    <!-- Close Top Nav -->
 
-
-    <!-- Header -->
+    <!-- Header Principal con branding Tiendita Don Pepe -->
     <nav class="navbar navbar-expand-lg navbar-light shadow">
         <div class="container d-flex justify-content-between align-items-center">
-
-            <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
-                Zay
+            <a class="navbar-brand logo h1 align-self-center" href="index.html">
+                🍹 DON PEPE 🏝️
             </a>
 
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#templatemo_main_nav" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="align-self-center collapse navbar-collapse flex-fill  d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
+            <div class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
                 <div class="flex-fill">
                     <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="about.html">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="shop.html">Shop</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="contact.html">Contact</a>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="index.html"> INICIO</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html"> NOSOTROS</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html"> TIENDA</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html"> CONTACTO</a></li>
                     </ul>
                 </div>
                 <div class="navbar align-self-center d-flex">
                     <div class="d-lg-none flex-sm-fill mt-3 mb-4 col-7 col-sm-auto pr-3">
                         <div class="input-group">
-                            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Search ...">
-                            <div class="input-group-text">
-                                <i class="fa fa-fw fa-search"></i>
-                            </div>
+                            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Buscar...">
+                            <div class="input-group-text"><i class="fa fa-fw fa-search"></i></div>
                         </div>
                     </div>
                     <a class="nav-icon d-none d-lg-inline" href="#" data-bs-toggle="modal" data-bs-target="#templatemo_search">
-                        <i class="fa fa-fw fa-search text-dark mr-2"></i>
+                        <i class="fas fa-search text-dark mr-2"></i>
                     </a>
                     <a class="nav-icon position-relative text-decoration-none" href="#">
-                        <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
+                        <i class="fas fa-cart-shopping text-dark mr-1"></i>
                         <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">7</span>
                     </a>
                     <a class="nav-icon position-relative text-decoration-none" href="#">
-                        <i class="fa fa-fw fa-user text-dark mr-3"></i>
-                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">+99</span>
+                        <i class="fas fa-user-astronaut text-dark mr-3"></i>
+                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">VIP</span>
                     </a>
                 </div>
             </div>
-
         </div>
     </nav>
-    <!-- Close Header -->
 
-    <!-- Modal -->
+    <!-- Modal de búsqueda -->
     <div class="modal fade bg-white" id="templatemo_search" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="w-100 pt-1 mb-5 text-right">
@@ -112,18 +417,16 @@ https://templatemo.com/tm-559-zay-shop
             </div>
             <form action="" method="get" class="modal-content modal-body border-0 p-0">
                 <div class="input-group mb-2">
-                    <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Search ...">
-                    <button type="submit" class="input-group-text bg-success text-light">
-                        <i class="fa fa-fw fa-search text-white"></i>
+                    <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Busca lo mejor del estilo Vice City...">
+                    <button type="submit" class="input-group-text btn-success text-light">
+                        <i class="fas fa-search text-white"></i> BUSCAR
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-
-
-    <!-- Start Banner Hero -->
+    <!-- Banner Hero - Estilo Vice City con temática de Don Pepe -->
     <div id="template-mo-zay-hero-carousel" class="carousel slide" data-bs-ride="carousel">
         <ol class="carousel-indicators">
             <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="0" class="active"></li>
@@ -135,19 +438,17 @@ https://templatemo.com/tm-559-zay-shop
                 <div class="container">
                     <div class="row p-5">
                         <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
-                            <img class="img-fluid" src="./assets/img/banner_img_01.jpg" alt="">
+                            <img class="img-fluid" src="./assets/img/chaqueta_img.jpg" alt="Vice City Style">
                         </div>
                         <div class="col-lg-6 mb-0 d-flex align-items-center">
                             <div class="text-align-left align-self-center">
-                                <h1 class="h1 text-success"><b>Zay</b> eCommerce</h1>
-                                <h3 class="h2">Tiny and Perfect eCommerce Template</h3>
-                                <p>
-                                    Zay Shop is an eCommerce HTML5 CSS template with latest version of Bootstrap 5 (beta 1). 
-                                    This template is 100% free provided by <a rel="sponsored" class="text-success" href="https://templatemo.com" target="_blank">TemplateMo</a> website. 
-                                    Image credits go to <a rel="sponsored" class="text-success" href="https://stories.freepik.com/" target="_blank">Freepik Stories</a>,
-                                    <a rel="sponsored" class="text-success" href="https://unsplash.com/" target="_blank">Unsplash</a> and
-                                    <a rel="sponsored" class="text-success" href="https://icons8.com/" target="_blank">Icons 8</a>.
+                                <h1 class="h1 text-success"><b>DON PEPE</b> 
+                                <h3 class="h2"> Estilo Retro-Futurista </h3>
+                                <p class="lead">
+                                     La tienda más icónica del bloque. Encuentra lentes neon, chaquetas ochenteras y accesorios que te harán brillar bajo el sol de Miami. 
+                                    Vive la experiencia <strong class="text-vice">"Tiendita Don Pepe"</strong> con el flow más profesional y vibrante.
                                 </p>
+                                <a href="#" class="btn btn-success mt-3"><i class="fas fa-shopping-cart"></i> COMPRA AHORA</a>
                             </div>
                         </div>
                     </div>
@@ -157,16 +458,14 @@ https://templatemo.com/tm-559-zay-shop
                 <div class="container">
                     <div class="row p-5">
                         <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
-                            <img class="img-fluid" src="./assets/img/banner_img_02.jpg" alt="">
+                            <img class="img-fluid" src="./assets/img/lentes_lucs.jpg" alt="Colección Neon">
                         </div>
                         <div class="col-lg-6 mb-0 d-flex align-items-center">
                             <div class="text-align-left">
-                                <h1 class="h1">Proident occaecat</h1>
-                                <h3 class="h2">Aliquip ex ea commodo consequat</h3>
-                                <p>
-                                    You are permitted to use this Zay CSS template for your commercial websites. 
-                                    You are <strong>not permitted</strong> to re-distribute the template ZIP file in any kind of template collection websites.
-                                </p>
+                                <h1 class="h1"> Colección Neon 86' </h1>
+                                <h3 class="h2">Brilla como en Vice City</h3>
+                                <p>Edición limitada de zapatillas y lentes con luces LED. Perfecto para destacar en la pista o en la calle. Don Pepe tiene lo que necesitas con garantía de estilo profesional.</p>
+                                <a href="#" class="btn btn-success">Descubrir colección</a>
                             </div>
                         </div>
                     </div>
@@ -176,16 +475,14 @@ https://templatemo.com/tm-559-zay-shop
                 <div class="container">
                     <div class="row p-5">
                         <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
-                            <img class="img-fluid" src="./assets/img/banner_img_03.jpg" alt="">
+                            <img class="img-fluid" src="./assets/img/shop_08.jpg" alt="Accesorios Retro">
                         </div>
                         <div class="col-lg-6 mb-0 d-flex align-items-center">
                             <div class="text-align-left">
-                                <h1 class="h1">Repr in voluptate</h1>
-                                <h3 class="h2">Ullamco laboris nisi ut </h3>
-                                <p>
-                                    We bring you 100% free CSS templates for your websites. 
-                                    If you wish to support TemplateMo, please make a small contribution via PayPal or tell your friends about our website. Thank you.
-                                </p>
+                                <h1 class="h1"> Sonido & Estilo </h1>
+                                <h3 class="h2">Accesorios que marcan tendencia</h3>
+                                <p>Desde relojes digitales hasta vinilos exclusivos. Tiendita Don Pepe trae lo mejor del mundo ochentero fusionado con la elegancia moderna. ¡Sé parte de la revolución!</p>
+                                <a href="#" class="btn btn-success">Ver más</a>
                             </div>
                         </div>
                     </div>
@@ -199,234 +496,170 @@ https://templatemo.com/tm-559-zay-shop
             <i class="fas fa-chevron-right"></i>
         </a>
     </div>
-    <!-- End Banner Hero -->
 
-
-    <!-- Start Categories of The Month -->
+    <!-- Categorías del mes con temática Vice -->
     <section class="container py-5">
         <div class="row text-center pt-3">
             <div class="col-lg-6 m-auto">
-                <h1 class="h1">Categories of The Month</h1>
-                <p>
-                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-                    deserunt mollit anim id est laborum.
-                </p>
+                <h1 class="h1"> CATEGORÍAS ICÓNICAS </h1>
+                <p class="text-vice">Los productos más vendidos de la Tiendita Don Pepe, seleccionados con el mejor estilo retro-futurista.</p>
             </div>
         </div>
         <div class="row">
-            <div class="col-12 col-md-4 p-5 mt-3">
-                <a href="#"><img src="./assets/img/category_img_01.jpg" class="rounded-circle img-fluid border"></a>
-                <h5 class="text-center mt-3 mb-3">Watches</h5>
-                <p class="text-center"><a class="btn btn-success">Go Shop</a></p>
+            <div class="col-12 col-md-4 p-5 mt-3 text-center">
+                <a href="#"><img src="./assets/img/category_img_03.jpg" class="rounded-circle img-fluid border" style="width: 200px; height: 200px; object-fit: cover;"></a>
+                <h5 class="text-center mt-3 mb-3 text-vice"> LENTES RETRO</h5>
+                <p class="text-center"><a class="btn btn-success">Comprar Ahora</a></p>
             </div>
-            <div class="col-12 col-md-4 p-5 mt-3">
-                <a href="#"><img src="./assets/img/category_img_02.jpg" class="rounded-circle img-fluid border"></a>
-                <h2 class="h5 text-center mt-3 mb-3">Shoes</h2>
-                <p class="text-center"><a class="btn btn-success">Go Shop</a></p>
+            <div class="col-12 col-md-4 p-5 mt-3 text-center">
+                <a href="#"><img src="./assets/img/category_img_02.jpg" class="rounded-circle img-fluid border" style="width: 200px; height: 200px; object-fit: cover;"></a>
+                <h2 class="h5 text-center mt-3 mb-3 text-vice"> ZAPATILLAS MIAMI</h2>
+                <p class="text-center"><a class="btn btn-success">Comprar Ahora</a></p>
             </div>
-            <div class="col-12 col-md-4 p-5 mt-3">
-                <a href="#"><img src="./assets/img/category_img_03.jpg" class="rounded-circle img-fluid border"></a>
-                <h2 class="h5 text-center mt-3 mb-3">Accessories</h2>
-                <p class="text-center"><a class="btn btn-success">Go Shop</a></p>
+            <div class="col-12 col-md-4 p-5 mt-3 text-center">
+                <a href="#"><img src="./assets/img/category_img_01.jpg" class="rounded-circle img-fluid border" style="width: 200px; height: 200px; object-fit: cover;"></a>
+                <h2 class="h5 text-center mt-3 mb-3 text-vice"> ACCESORIOS NEON</h2>
+                <p class="text-center"><a class="btn btn-success">Comprar Ahora</a></p>
             </div>
         </div>
     </section>
-    <!-- End Categories of The Month -->
 
-
-    <!-- Start Featured Product -->
-    <section class="bg-light">
+    <!-- Productos Destacados - Estilo premium Vice City -->
+    <section class="bg-light" style="background: radial-gradient(circle at 20% 40%, rgba(255,0,255,0.1), rgba(0,0,0,0.9)) !important;">
         <div class="container py-5">
             <div class="row text-center py-3">
                 <div class="col-lg-6 m-auto">
-                    <h1 class="h1">Featured Product</h1>
-                    <p>
-                        Reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                        Excepteur sint occaecat cupidatat non proident.
-                    </p>
+                    <h1 class="h1"> PRODUCTOS DESTACADOS </h1>
+                    <p class="text-vice">Lo más exclusivo de la Tiendita Don Pepe con acabados profesionales y estilo Vice City.</p>
                 </div>
             </div>
             <div class="row">
                 <div class="col-12 col-md-4 mb-4">
                     <div class="card h-100">
                         <a href="shop-single.html">
-                            <img src="./assets/img/feature_prod_01.jpg" class="card-img-top" alt="...">
+                            <img src="./assets/img/lentes_lucs.jpg" class="card-img-top" alt="Lentes Neon">
                         </a>
                         <div class="card-body">
                             <ul class="list-unstyled d-flex justify-content-between">
-                                <li>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-muted fa fa-star"></i>
-                                    <i class="text-muted fa fa-star"></i>
-                                </li>
-                                <li class="text-muted text-right">$240.00</li>
+                                <li><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star-half-alt text-warning"></i></li>
+                                <li class="text-muted text-right">$29.99</li>
                             </ul>
-                            <a href="shop-single.html" class="h2 text-decoration-none text-dark">Gym Weight</a>
-                            <p class="card-text">
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt in culpa qui officia deserunt.
-                            </p>
-                            <p class="text-muted">Reviews (24)</p>
+                            <a href="shop-single.html" class="h2 text-decoration-none text-dark"> Lentes Vice Neon</a>
+                            <p class="card-text">Diseño retro con cristales polarizados, marco fluorescente que brilla en la oscuridad. El accesorio perfecto para el estilo ochentero.</p>
+                            <p class="text-muted">⭐ 4.8 (124 reviews)</p>
+                            <a href="#" class="btn btn-success w-100">AÑADIR AL CARRITO</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-12 col-md-4 mb-4">
                     <div class="card h-100">
                         <a href="shop-single.html">
-                            <img src="./assets/img/feature_prod_02.jpg" class="card-img-top" alt="...">
+                            <img src="./assets/img/banner_img_01.jpg" class="card-img-top" alt="Zapatillas Retro">
                         </a>
                         <div class="card-body">
                             <ul class="list-unstyled d-flex justify-content-between">
-                                <li>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-muted fa fa-star"></i>
-                                    <i class="text-muted fa fa-star"></i>
-                                </li>
-                                <li class="text-muted text-right">$480.00</li>
+                                <li><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></li>
+                                <li class="text-muted text-right">$89.00</li>
                             </ul>
-                            <a href="shop-single.html" class="h2 text-decoration-none text-dark">Cloud Nike Shoes</a>
-                            <p class="card-text">
-                                Aenean gravida dignissim finibus. Nullam ipsum diam, posuere vitae pharetra sed, commodo ullamcorper.
-                            </p>
-                            <p class="text-muted">Reviews (48)</p>
+                            <a href="shop-single.html" class="h2 text-decoration-none text-dark"> Miami Vice Sneakers</a>
+                            <p class="card-text">Inspiradas en los 80s, suela luminiscente y detalles en neón. Comodidad y estilo para brillar en la ciudad.</p>
+                            <p class="text-muted">⭐ 5.0 (256 reviews)</p>
+                            <a href="#" class="btn btn-success w-100">AÑADIR AL CARRITO</a>
                         </div>
                     </div>
                 </div>
                 <div class="col-12 col-md-4 mb-4">
                     <div class="card h-100">
                         <a href="shop-single.html">
-                            <img src="./assets/img/feature_prod_03.jpg" class="card-img-top" alt="...">
+                            <img src="./assets/img/chaqueta_img.jpg" class="card-img-top" alt="Chaqueta 80s">
                         </a>
                         <div class="card-body">
                             <ul class="list-unstyled d-flex justify-content-between">
-                                <li>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                    <i class="text-warning fa fa-star"></i>
-                                </li>
-                                <li class="text-muted text-right">$360.00</li>
+                                <li><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star-half-alt text-warning"></i></li>
+                                <li class="text-muted text-right">$129.99</li>
                             </ul>
-                            <a href="shop-single.html" class="h2 text-decoration-none text-dark">Summer Addides Shoes</a>
-                            <p class="card-text">
-                                Curabitur ac mi sit amet diam luctus porta. Phasellus pulvinar sagittis diam, et scelerisque ipsum lobortis nec.
-                            </p>
-                            <p class="text-muted">Reviews (74)</p>
+                            <a href="shop-single.html" class="h2 text-decoration-none text-dark"> Chaqueta Vice City</a>
+                            <p class="card-text">Edición limitada con mangas de cuero sintético, neón reflectante y corte perfecto para un look profesional retro.</p>
+                            <p class="text-muted">⭐ 4.9 (189 reviews)</p>
+                            <a href="#" class="btn btn-success w-100">AÑADIR AL CARRITO</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- End Featured Product -->
 
-
-    <!-- Start Footer -->
+    <!-- Footer - Tiendita Don Pepe estilo neon -->
     <footer class="bg-dark" id="tempaltemo_footer">
         <div class="container">
             <div class="row">
-
                 <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-success border-bottom pb-3 border-light logo">Zay Shop</h2>
+                    <h2 class="h2 text-success border-bottom pb-3 border-light logo"> DON PEPE</h2>
                     <ul class="list-unstyled text-light footer-link-list">
-                        <li>
-                            <i class="fas fa-map-marker-alt fa-fw"></i>
-                            123 Consectetur at ligula 10660
-                        </li>
-                        <li>
-                            <i class="fa fa-phone fa-fw"></i>
-                            <a class="text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
-                        </li>
-                        <li>
-                            <i class="fa fa-envelope fa-fw"></i>
-                            <a class="text-decoration-none" href="mailto:info@company.com">info@company.com</a>
-                        </li>
+                        <li><i class="fas fa-map-marker-alt fa-fw"></i> Av. El sol 456, Cusco - Perú</li>
+                        <li><i class="fas fa-phone fa-fw"></i><a class="text-decoration-none" href="tel:+51-984-000-000">+51 984 000 000</a></li>
+                        <li><i class="fas fa-envelope fa-fw"></i><a class="text-decoration-none" href="mailto:hola@donpepe.com">hola@donpepe.com</a></li>
                     </ul>
                 </div>
-
                 <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-light border-bottom pb-3 border-light">Products</h2>
+                    <h2 class="h2 text-light border-bottom pb-3 border-light"> CATEGORÍAS</h2>
                     <ul class="list-unstyled text-light footer-link-list">
-                        <li><a class="text-decoration-none" href="#">Luxury</a></li>
-                        <li><a class="text-decoration-none" href="#">Sport Wear</a></li>
-                        <li><a class="text-decoration-none" href="#">Men's Shoes</a></li>
-                        <li><a class="text-decoration-none" href="#">Women's Shoes</a></li>
-                        <li><a class="text-decoration-none" href="#">Popular Dress</a></li>
-                        <li><a class="text-decoration-none" href="#">Gym Accessories</a></li>
-                        <li><a class="text-decoration-none" href="#">Sport Shoes</a></li>
+                        <li><a class="text-decoration-none" href="#">Lentes Neon</a></li>
+                        <li><a class="text-decoration-none" href="#">Zapatillas Retro</a></li>
+                        <li><a class="text-decoration-none" href="#">Accesorios 80s</a></li>
+                        <li><a class="text-decoration-none" href="#">Ropa Vice City</a></li>
+                        <li><a class="text-decoration-none" href="#">Ediciones Limitadas</a></li>
                     </ul>
                 </div>
-
                 <div class="col-md-4 pt-5">
-                    <h2 class="h2 text-light border-bottom pb-3 border-light">Further Info</h2>
+                    <h2 class="h2 text-light border-bottom pb-3 border-light"> ENLACES</h2>
                     <ul class="list-unstyled text-light footer-link-list">
-                        <li><a class="text-decoration-none" href="#">Home</a></li>
-                        <li><a class="text-decoration-none" href="#">About Us</a></li>
-                        <li><a class="text-decoration-none" href="#">Shop Locations</a></li>
-                        <li><a class="text-decoration-none" href="#">FAQs</a></li>
-                        <li><a class="text-decoration-none" href="#">Contact</a></li>
+                        <li><a class="text-decoration-none" href="#">Inicio</a></li>
+                        <li><a class="text-decoration-none" href="#">Sobre Don Pepe</a></li>
+                        <li><a class="text-decoration-none" href="#">Tienda Oficial</a></li>
+                        <li><a class="text-decoration-none" href="#">Contacto VIP</a></li>
                     </ul>
                 </div>
-
             </div>
-
             <div class="row text-light mb-4">
                 <div class="col-12 mb-3">
                     <div class="w-100 my-3 border-top border-light"></div>
                 </div>
                 <div class="col-auto me-auto">
                     <ul class="list-inline text-left footer-icons">
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="http://facebook.com/"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="https://www.instagram.com/"><i class="fab fa-instagram fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="https://twitter.com/"><i class="fab fa-twitter fa-lg fa-fw"></i></a>
-                        </li>
-                        <li class="list-inline-item border border-light rounded-circle text-center">
-                            <a class="text-light text-decoration-none" target="_blank" href="https://www.linkedin.com/"><i class="fab fa-linkedin fa-lg fa-fw"></i></a>
-                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center"><a class="text-light text-decoration-none" href="#"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a></li>
+                        <li class="list-inline-item border border-light rounded-circle text-center"><a class="text-light text-decoration-none" href="#"><i class="fab fa-instagram fa-lg fa-fw"></i></a></li>
+                        <li class="list-inline-item border border-light rounded-circle text-center"><a class="text-light text-decoration-none" href="#"><i class="fab fa-twitter fa-lg fa-fw"></i></a></li>
+                        <li class="list-inline-item border border-light rounded-circle text-center"><a class="text-light text-decoration-none" href="#"><i class="fab fa-tiktok fa-lg fa-fw"></i></a></li>
                     </ul>
                 </div>
                 <div class="col-auto">
-                    <label class="sr-only" for="subscribeEmail">Email address</label>
+                    <label class="sr-only" for="subscribeEmail">Email</label>
                     <div class="input-group mb-2">
-                        <input type="text" class="form-control bg-dark border-light" id="subscribeEmail" placeholder="Email address">
-                        <div class="input-group-text btn-success text-light">Subscribe</div>
+                        <input type="text" class="form-control bg-dark border-light" id="subscribeEmail" placeholder="tu@email.com">
+                        <div class="input-group-text btn-success text-light">SUSCRÍBETE</div>
                     </div>
                 </div>
             </div>
         </div>
-
         <div class="w-100 bg-black py-3">
             <div class="container">
                 <div class="row pt-2">
                     <div class="col-12">
                         <p class="text-left text-light">
-                            Copyright &copy; 2021 Company Name 
-                            | Designed by <a rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a>
+                            © 2025 Tiendita Don Pepe | Vice City Style  | Diseño profesional con flow ochentero
                         </p>
                     </div>
                 </div>
             </div>
         </div>
-
     </footer>
-    <!-- End Footer -->
 
-    <!-- Start Script -->
+    <!-- Scripts -->
     <script src="assets/js/jquery-1.11.0.min.js"></script>
     <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/templatemo.js"></script>
     <script src="assets/js/custom.js"></script>
-    <!-- End Script -->
 </body>
-
 </html>
